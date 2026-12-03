@@ -51,6 +51,12 @@ while IFS= read -r line || [ -n "$line" ]; do
   rm -rf "$dir"
   sudo -u builder git clone --depth 1 "https://aur.archlinux.org/${pkg}.git" "$dir"
 
+  if [ "$pkg" = "calamares" ]; then
+    echo "--- calamares PKGBUILD: cmake/modül ayarları ---"
+    grep -n -i -E "SKIP_MODULES|cmake|packagechooser" "$dir/PKGBUILD" || true
+    sudo -u builder sed -i -E '/SKIP_MODULES/ s/packagechooser;?[[:space:]]*//g' "$dir/PKGBUILD"
+  fi
+
   fetch_sources "$dir"
 
   sudo -u builder bash -c "cd '$dir' && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed --skippgpcheck"
@@ -59,6 +65,13 @@ while IFS= read -r line || [ -n "$line" ]; do
   rm -f "$REPO_DIR/taichi-local.db"* "$REPO_DIR/taichi-local.files"*
   repo-add "$REPO_DIR/taichi-local.db.tar.gz" "$REPO_DIR"/*.pkg.tar.*
 
-  # install so that later packages in the list can depend on it
+  if [ "$pkg" = "calamares" ]; then
+    if bsdtar -tf "$dir"/calamares-[0-9]*.pkg.tar.* | grep -q packagechooser; then
+      echo "OK: packagechooser modulu pakette var"
+    else
+      echo "::warning::packagechooser modulu calamares paketinde YOK"
+    fi
+  fi
+
   pacman -U --noconfirm --needed "$dir"/*.pkg.tar.*
 done < "$LIST"
