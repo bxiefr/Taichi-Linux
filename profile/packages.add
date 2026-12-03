@@ -75,3 +75,8 @@ sudo
 nano
 intel-ucode
 amd-ucode
+
+# --- Taichi Server ---
+openssh
+tlp
+zram-generator
