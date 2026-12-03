@@ -1,67 +1,64 @@
-#!/bin/bash
-# AUR paketlerini derleyip yerel bir pacman deposu (taichi-local) oluşturur.
-# Kullanım: build-aur-repo.sh <depo_dizini> <liste_dosyası>
-# root olarak çalışır; makepkg için geçici "builder" kullanıcısı açar.
+#!/usr/bin/env bash
+# Usage: build-aur-repo.sh <repo_dir> <list_file>
+# Builds AUR packages listed in <list_file> into a local pacman repo.
 set -euo pipefail
 
 REPO_DIR="$1"
 LIST="$2"
-REPO_NAME="taichi-local"
-WORK=/home/builder/aur
+WORK=/tmp/aur-work
+RETRIES=6
 
+mkdir -p "$REPO_DIR" "$WORK"
 id builder >/dev/null 2>&1 || useradd -m builder
 echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
-chmod 440 /etc/sudoers.d/builder
+chmod 0440 /etc/sudoers.d/builder
+chown -R builder:builder "$WORK"
 
-mkdir -p "$REPO_DIR"
-chown builder:builder "$REPO_DIR"
-sudo -u builder mkdir -p "$WORK"
-
-built=0
-while read -r line; do
-  entry="${line%%#*}"
-  entry="$(echo "$entry" | xargs)"
-  [ -z "$entry" ] && continue
-
-  # Satır biçimi: "paket" ya da "paket skipchecksums"
-  pkg="${entry%% *}"
-  flag=""
-  [ "$entry" != "$pkg" ] && flag="${entry#* }"
-
-  EXTRA=""
-  if [ "$flag" = "skipchecksums" ]; then
-    EXTRA="--skipchecksums"
-    echo "UYARI: $pkg için kaynak sağlama toplamı doğrulaması atlanıyor."
-  fi
-
-  echo "=== AUR: $pkg ==="
-  # --skippgpcheck: derleme ortamında yazar anahtarları yok.
-  # Kaynak sha256 toplamları PKGBUILD içinde doğrulanır (yalnızca "skipchecksums" işaretliler hariç).
-  sudo -u builder bash -c "
-    set -euo pipefail
-    cd '$WORK'
-    rm -rf '$pkg'
-    git clone --depth 1 'https://aur.archlinux.org/$pkg.git'
-    cd '$pkg'
-    MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed --skippgpcheck $EXTRA
-    for f in *.pkg.tar.*; do
-      case \"\$f\" in *-debug-*) continue ;; esac
-      cp -v \"\$f\" '$REPO_DIR/'
-    done
-  "
-
-  # Sonraki paketlerin bağımlılığı karşılansın diye bu ortama da kur.
-  for f in "$REPO_DIR"/*.pkg.tar.*; do
-    pacman -U --noconfirm --needed "$f" || true
+# Download sources with retries. Some hosts (e.g. salsa.debian.org) generate
+# archives on the fly and sometimes cut the transfer short, so we verify that
+# checksums pass AND that every source archive can be listed completely.
+fetch_sources() {
+  local dir="$1" n
+  for n in $(seq 1 "$RETRIES"); do
+    echo "==> Fetching sources (attempt $n/$RETRIES)"
+    if sudo -u builder bash -c "cd '$dir' && makepkg --verifysource --skippgpcheck" \
+       && check_archives "$dir"; then
+      return 0
+    fi
+    echo "==> Source download failed or is truncated; cleaning and retrying"
+    find "$dir" -maxdepth 1 -type f \( -name '*.tar.*' -o -name '*.tgz' -o -name '*.zip' \) -delete
+    sleep $((n * 5))
   done
-  built=$((built + 1))
+  return 1
+}
+
+check_archives() {
+  local dir="$1" f
+  for f in "$dir"/*.tar.* "$dir"/*.tgz; do
+    [ -e "$f" ] || continue
+    bsdtar -tf "$f" >/dev/null 2>&1 || { echo "Truncated archive: $f"; return 1; }
+  done
+  return 0
+}
+
+while IFS= read -r line || [ -n "$line" ]; do
+  line="${line%%#*}"
+  pkg="$(echo "$line" | xargs || true)"
+  [ -n "$pkg" ] || continue
+
+  echo "=== Building AUR package: $pkg ==="
+  dir="$WORK/$pkg"
+  rm -rf "$dir"
+  sudo -u builder git clone --depth 1 "https://aur.archlinux.org/${pkg}.git" "$dir"
+
+  fetch_sources "$dir"
+
+  sudo -u builder bash -c "cd '$dir' && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed --skippgpcheck"
+
+  cp "$dir"/*.pkg.tar.* "$REPO_DIR"/
+  rm -f "$REPO_DIR/taichi-local.db"* "$REPO_DIR/taichi-local.files"*
+  repo-add "$REPO_DIR/taichi-local.db.tar.gz" "$REPO_DIR"/*.pkg.tar.*
+
+  # install so that later packages in the list can depend on it
+  pacman -U --noconfirm --needed "$dir"/*.pkg.tar.*
 done < "$LIST"
-
-if [ "$built" -eq 0 ]; then
-  echo "HATA: $LIST içinde derlenecek paket yok." >&2
-  exit 1
-fi
-
-sudo -u builder bash -c "cd '$REPO_DIR' && repo-add '$REPO_NAME.db.tar.gz' *.pkg.tar.*"
-echo "Yerel depo hazır:"
-ls -lh "$REPO_DIR"
