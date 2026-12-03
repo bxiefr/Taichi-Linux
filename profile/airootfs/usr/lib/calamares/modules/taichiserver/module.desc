@@ -1,0 +1,5 @@
+---
+type: "job"
+name: "taichiserver"
+interface: "python"
+script: "main.py"
