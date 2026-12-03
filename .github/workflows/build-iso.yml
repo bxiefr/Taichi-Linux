@@ -8,7 +8,7 @@ on:
         required: false
         default: ""
       release:
-        description: "Derleme bitince GitHub Release olarak da yayınla (ISO 2 GB altındaysa)"
+        description: "Derleme bitince SourceForge'a yükle ve siteyi güncelle"
         type: boolean
         default: false
 
@@ -75,17 +75,60 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      - name: GitHub Release oluştur
+      - name: SourceForge'a yükle
         if: ${{ inputs.release }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+          SF_USER: ${{ vars.SF_USER }}
+          SF_PROJECT: ${{ vars.SF_PROJECT }}
           VERSION: ${{ steps.ver.outputs.version }}
         run: |
-          SIZE=$(stat -c %s out/*.iso)
-          if [ "$SIZE" -ge 2147483648 ]; then
-            echo "::error::ISO 2 GB'den büyük, Release'e yüklenemez. Artifact'ı kullan veya paket listesini küçült."
+          set -euo pipefail
+          for v in SF_SSH_KEY SF_USER SF_PROJECT; do
+            if [ -z "${!v}" ]; then
+              echo "::error::$v tanımlı değil (Settings > Secrets and variables > Actions)"
+              exit 1
+            fi
+          done
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" | tr -d '\r' > ~/.ssh/sf_key
+          chmod 600 ~/.ssh/sf_key
+          ssh-keyscan -H frs.sourceforge.net >> ~/.ssh/known_hosts 2>/dev/null
+          DEST="${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${VERSION}/"
+          ok=0
+          for n in 1 2 3; do
+            if rsync -av --partial --timeout=300 \
+                 -e "ssh -i $HOME/.ssh/sf_key -o IdentitiesOnly=yes" \
+                 out/*.iso out/*.sha256 "$DEST"; then
+              ok=1; break
+            fi
+            echo "rsync başarısız ($n/3), tekrar deneniyor"; sleep 20
+          done
+          rm -f ~/.ssh/sf_key
+          if [ "$ok" != 1 ]; then
+            echo "::error::SourceForge yüklemesi başarısız"
             exit 1
           fi
-          gh release create "v${VERSION}" out/*.iso out/*.sha256 \
-            --title "Taichi Linux ${VERSION}" \
-            --notes "Taichi Linux ${VERSION} (Arch tabanlı, KDE Plasma). Sağlama toplamı için .sha256 dosyasına bak."
+
+      - name: Site için release.json güncelle
+        if: ${{ inputs.release }}
+        env:
+          SF_PROJECT: ${{ vars.SF_PROJECT }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          ISO=$(basename out/*.iso)
+          SHA=$(cut -d' ' -f1 out/*.sha256)
+          BYTES=$(stat -c %s "out/$ISO")
+          SIZE=$(awk -v b="$BYTES" 'BEGIN{printf "%.2f GiB", b/1073741824}')
+          URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${VERSION}/${ISO}/download"
+          jq -n --arg version "$VERSION" --arg date "$(date -u +%Y-%m-%d)" \
+                --arg size "$SIZE" --arg sha "$SHA" --arg url "$URL" \
+            '{version:$version,date:$date,size:$size,sha256:$sha,iso_url:$url,mirrors:[],notes:""}' \
+            > docs/release.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/release.json
+          git diff --cached --quiet || git commit -m "Update release.json for ${VERSION}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
