@@ -51,12 +51,14 @@ while IFS= read -r line || [ -n "$line" ]; do
   rm -rf "$dir"
   sudo -u builder git clone --depth 1 "https://aur.archlinux.org/${pkg}.git" "$dir"
 
-  if [ "$pkg" = "calamares" ]; then
+    if [ "$pkg" = "calamares" ]; then
     echo "--- calamares PKGBUILD: cmake/modül ayarları ---"
     grep -n -i -E "SKIP_MODULES|cmake|packagechooser" "$dir/PKGBUILD" || true
-    sudo -u builder sed -i -E '/SKIP_MODULES/ s/packagechooser;?[[:space:]]*//g' "$dir/PKGBUILD"
+    sudo -u builder sed -i -E '/^[[:space:]]*packagechooser[[:space:]]*$/d' "$dir/PKGBUILD"
+    echo "--- yama sonrası ---"
+    grep -n -i "packagechooser" "$dir/PKGBUILD" || true
   fi
-
+  
   fetch_sources "$dir"
 
   sudo -u builder bash -c "cd '$dir' && MAKEFLAGS=-j\$(nproc) makepkg -s --noconfirm --needed --skippgpcheck"
