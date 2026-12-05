@@ -60,6 +60,9 @@ cachyos-v3-mirrorlist
 cachyos-v4-mirrorlist
 linux-cachyos
 gawk
+earlyoom
+ananicy-cpp
+cachyos-ananicy-rules
 
 # --- Kurulum için gerekli araçlar (UEFI + BIOS önyükleyici, dosya sistemleri) ---
 grub
