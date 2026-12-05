@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taichi Linux</title>
-<meta name="description" content="Taichi Linux: Arch Linux tabanlı, KDE Plasma masaüstlü, hafif ve hızlı olmayı hedefleyen bağımsız bir Linux dağıtımı.">
+<meta name="description" content="Taichi Linux: Arch Linux tabanlı, hafif ve hızlı olmayı hedefleyen bağımsız bir Linux dağıtımı. KDE Plasma masaüstü ya da sunucu olarak kurulur.">
 <meta name="theme-color" content="#14161a">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Taichi Linux">
-<meta property="og:description" content="Arch tabanlı, KDE Plasma masaüstlü, hafif ve hızlı olmayı hedefleyen Linux dağıtımı.">
+<meta property="og:description" content="Arch tabanlı, hafif ve hızlı Linux dağıtımı. KDE Plasma masaüstü ya da sunucu olarak kullanılır.">
 <meta property="og:image" content="https://bxiefr.github.io/Taichi-Linux/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -227,7 +227,7 @@
     <div class="wrap">
       <span class="status"><i></i><span data-i="status">Alfa sürüm · test aşamasında</span></span>
       <h1 data-i="h1">Hafif. Hızlı. Sade.</h1>
-      <p class="lead" data-i="lead">Arch Linux tabanlı, KDE Plasma masaüstlü bir dağıtım. Az kaynak tüketmeyi, hızlı çalışmayı ve gereksiz yazılım taşımamayı hedefler.</p>
+      <p class="lead" data-i="lead">Arch Linux tabanlı bir dağıtım. KDE Plasma masaüstü ya da sunucu olarak kurulabilir. Az kaynak tüketmeyi, hızlı çalışmayı ve gereksiz yazılım taşımamayı hedefler.</p>
       <div class="cta">
         <a class="btn primary" href="#download">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1.5v6.69L5.03 5.97a.75.75 0 10-1.06 1.06l3.5 3.5a.75.75 0 001.06 0l3.5-3.5a.75.75 0 10-1.06-1.06L8.75 8.19V1.5a.75.75 0 00-1.5 0zM2 11.25a.75.75 0 00-1.5 0v1.5A2.25 2.25 0 002.75 15h10.5a2.25 2.25 0 002.25-2.25v-1.5a.75.75 0 00-1.5 0v1.5a.75.75 0 01-.75.75H2.75a.75.75 0 01-.75-.75z"/></svg>
@@ -238,7 +238,7 @@
       <div class="goals" aria-label="Hedefler">
         <span data-i="goal1">Az kaynak tüketimi</span>
         <span data-i="goal2">Hızlı</span>
-        <span data-i="goal3">Az hazır yazılım</span>
+        <span data-i="goal3">Az gereksiz yazılım</span>
       </div>
     </div>
   </div>
@@ -253,8 +253,8 @@
         <article class="card feat"><span class="n">01</span><h3 data-i="f1_t">Arch tabanlı, kayan sürüm</h3><p data-i="f1_d">Arch Linux depolarından güncel paketler. Sistem pacman ile güncellenir, yeniden kurulum gerekmez.</p></article>
         <article class="card feat"><span class="n">02</span><h3 data-i="f2_t">KDE Plasma (Wayland)</h3><p data-i="f2_d">Tam özellikli masaüstü. Tüm KDE paket yığını değil, yalnızca gerekli parçalar kurulur.</p></article>
         <article class="card feat"><span class="n">03</span><h3 data-i="f3_t">CachyOS çekirdeği ve depoları</h3><p data-i="f3_d">linux-cachyos varsayılan, Arch çekirdeği yedek. İşlemciniz destekliyorsa optimize (v3/v4) paketler kullanılır.</p></article>
-        <article class="card feat"><span class="n">04</span><h3 data-i="f4_t">Grafik kurucu</h3><p data-i="f4_d">Calamares ile kurulum. Önyükleyici olarak GRUB, BIOS ve UEFI için. UEFI testleri sürüyor.</p></article>
-        <article class="card feat"><span class="n">05</span><h3 data-i="f5_t">LibreWolf tarayıcı</h3><p data-i="f5_d">Gizlilik odaklı, Firefox tabanlı tarayıcı varsayılan olarak gelir.</p></article>
+        <article class="card feat"><span class="n">04</span><h3 data-i="f4_t">Grafik kurucu</h3><p data-i="f4_d">Calamares ile kurulum. Önyükleyici olarak GRUB, BIOS ve UEFI için.</p></article>
+        <article class="card feat"><span class="n">05</span><h3 data-i="f5_t">Sunucu olarak da kullanılır</h3><p data-i="f5_d">Kurulumda "Sunucu modu"nu seçin: masaüstü olmadan açılır, SSH hazırdır, dizüstü kapağı kapanınca uyumaz. Eski bir bilgisayarı sunucuya çevirmek için uygundur.</p></article>
         <article class="card feat"><span class="n">06</span><h3 data-i="f6_t">Şeffaf derleme</h3><p data-i="f6_d">ISO, GitHub Actions ile üretilir. Tüm yapılandırma açık kaynak ve depoda, istediğiniz gibi değiştirebilirsiniz.</p></article>
       </div>
     </div>
@@ -271,7 +271,8 @@
           <dt data-i="s_de">Masaüstü</dt><dd data-i="s_de_v">KDE Plasma 6, Wayland oturumu</dd>
           <dt data-i="s_kernel">Çekirdek</dt><dd data-i="s_kernel_v">linux-cachyos (yedek: Arch linux)</dd>
           <dt data-i="s_inst">Kurucu</dt><dd>Calamares</dd>
-          <dt data-i="s_boot">Önyükleme</dt><dd><span data-i="s_boot_v">GRUB: BIOS ve UEFI</span><span class="tag" data-i="s_boot_tag">UEFI testte</span></dd>
+          <dt data-i="s_mode">Kurulum türü</dt><dd data-i="s_mode_v">KDE masaüstü veya sunucu modu</dd>
+          <dt data-i="s_boot">Önyükleme</dt><dd><span data-i="s_boot_v">GRUB: BIOS ve UEFI</span></dd>
           <dt data-i="s_browser">Tarayıcı</dt><dd>LibreWolf</dd>
           <dt data-i="s_repos">Depolar</dt><dd data-i="s_repos_v">Arch + CachyOS (işlemciye göre v3/v4)</dd>
           <dt data-i="s_live">Canlı oturum</dt><dd data-i="s_live_v">Kullanıcı live, şifre yok</dd>
@@ -311,7 +312,7 @@ sha256sum -c taichi-*.iso.sha256</pre>
       <ol class="steps">
         <li class="card"><div><b data-i="i1_t">USB belleğe yazın</b><span data-i="i1_d">Ventoy, Rufus, balenaEtcher ya da dd ile. Önce sanal makinede denemenizi öneririz.</span></div></li>
         <li class="card"><div><b data-i="i2_t">USB'den başlatın</b><span data-i="i2_d">Canlı oturum otomatik açılır. Kullanıcı live, şifre yoktur.</span></div></li>
-        <li class="card"><div><b data-i="i3_t">Kurucuyu çalıştırın</b><span data-i="i3_d">Masaüstündeki "Taichi Linux'u Kur" simgesine çift tıklayın ve adımları izleyin.</span></div></li>
+        <li class="card"><div><b data-i="i3_t">Kurucuyu çalıştırın</b><span data-i="i3_d">Masaüstündeki "Taichi Linux'u Kur" simgesine çift tıklayın, kurulum türünü (KDE ya da Sunucu) seçip adımları izleyin.</span></div></li>
       </ol>
     </div>
   </section>
@@ -367,22 +368,22 @@ docker run --rm --privileged \
       nav_features: "Özellikler", nav_download: "İndir", nav_build: "Kendin derle",
       status: "Alfa sürüm · test aşamasında",
       h1: "Hafif. Hızlı. Sade.",
-      lead: "Arch Linux tabanlı, KDE Plasma masaüstlü bir dağıtım. Az kaynak tüketmeyi, hızlı çalışmayı ve gereksiz yazılım taşımamayı hedefler.",
+      lead: "Arch Linux tabanlı bir dağıtım. KDE Plasma masaüstü ya da sunucu olarak kurulabilir. Az kaynak tüketmeyi, hızlı çalışmayı ve gereksiz yazılım taşımamayı hedefler.",
       cta_download: "İndir", cta_build: "Kendin derle",
-      goal1: "Az kaynak tüketimi", goal2: "Hızlı", goal3: "Az hazır yazılım",
+      goal1: "Az kaynak tüketimi", goal2: "Hızlı", goal3: "Az gereksiz yazılım",
       f_eyebrow: "Özellikler", f_title: "Sade bir Arch, hazır kurulumla",
       f_sub: "Arch'ın esnekliğini koruyan, ama kurulumu ve ilk ayarları sizin yerinize yapan bir başlangıç noktası.",
       f1_t: "Arch tabanlı, kayan sürüm", f1_d: "Arch Linux depolarından güncel paketler. Sistem pacman ile güncellenir, yeniden kurulum gerekmez.",
       f2_t: "KDE Plasma (Wayland)", f2_d: "Tam özellikli masaüstü. Tüm KDE paket yığını değil, yalnızca gerekli parçalar kurulur.",
       f3_t: "CachyOS çekirdeği ve depoları", f3_d: "linux-cachyos varsayılan, Arch çekirdeği yedek. İşlemciniz destekliyorsa optimize (v3/v4) paketler kullanılır.",
-      f4_t: "Grafik kurucu", f4_d: "Calamares ile kurulum. Önyükleyici olarak GRUB, BIOS ve UEFI için. UEFI testleri sürüyor.",
-      f5_t: "LibreWolf tarayıcı", f5_d: "Gizlilik odaklı, Firefox tabanlı tarayıcı varsayılan olarak gelir.",
+      f4_t: "Grafik kurucu", f4_d: "Calamares ile kurulum. Önyükleyici olarak GRUB, BIOS ve UEFI için.",
+      f5_t: "Sunucu olarak da kullanılır", f5_d: "Kurulumda \"Sunucu modu\"nu seçin: masaüstü olmadan açılır, SSH hazırdır, dizüstü kapağı kapanınca uyumaz. Eski bir bilgisayarı sunucuya çevirmek için uygundur.",
       f6_t: "Şeffaf derleme", f6_d: "ISO, GitHub Actions ile üretilir. Tüm yapılandırma açık kaynak ve depoda, istediğiniz gibi değiştirebilirsiniz.",
       s_eyebrow: "Teknik", s_title: "İçinde ne var",
       s_base: "Taban", s_base_v: "Arch Linux (kayan sürüm)",
       s_de: "Masaüstü", s_de_v: "KDE Plasma 6, Wayland oturumu",
       s_kernel: "Çekirdek", s_kernel_v: "linux-cachyos (yedek: Arch linux)",
-      s_inst: "Kurucu", s_boot: "Önyükleme", s_boot_v: "GRUB: BIOS ve UEFI", s_boot_tag: "UEFI testte",
+      s_inst: "Kurucu", s_mode: "Kurulum türü", s_mode_v: "KDE masaüstü veya sunucu modu", s_boot: "Önyükleme", s_boot_v: "GRUB: BIOS ve UEFI",
       s_browser: "Tarayıcı", s_repos: "Depolar", s_repos_v: "Arch + CachyOS (işlemciye göre v3/v4)",
       s_live: "Canlı oturum", s_live_v: "Kullanıcı live, şifre yok",
       s_req: "Gereksinim", s_req_v: "x86_64, en az 2 GB RAM, 15 GB disk",
@@ -393,7 +394,7 @@ docker run --rm --privileged \
       i_title: "Kurulum",
       i1_t: "USB belleğe yazın", i1_d: "Ventoy, Rufus, balenaEtcher ya da dd ile. Önce sanal makinede denemenizi öneririz.",
       i2_t: "USB'den başlatın", i2_d: "Canlı oturum otomatik açılır. Kullanıcı live, şifre yoktur.",
-      i3_t: "Kurucuyu çalıştırın", i3_d: "Masaüstündeki \"Taichi Linux'u Kur\" simgesine çift tıklayın ve adımları izleyin.",
+      i3_t: "Kurucuyu çalıştırın", i3_d: "Masaüstündeki \"Taichi Linux'u Kur\" simgesine çift tıklayın, kurulum türünü (KDE ya da Sunucu) seçip adımları izleyin.",
       b_eyebrow: "Kaynak", b_title: "Kendin derle",
       b_sub: "ISO'yu kendi hesabınızda üretmek için bir bilgisayara kurulum gerekmez.",
       b1_t: "GitHub Actions ile", b1_d: "Önerilen yol. Kendi bilgisayarınıza hiçbir şey kurmanız gerekmez.",
@@ -406,22 +407,22 @@ docker run --rm --privileged \
       nav_features: "Features", nav_download: "Download", nav_build: "Build it",
       status: "Alpha · under testing",
       h1: "Light. Fast. Simple.",
-      lead: "An Arch Linux based distribution with the KDE Plasma desktop. It aims to use few resources, run fast and ship little extra software.",
+      lead: "An Arch Linux based distribution. Install it as a KDE Plasma desktop or as a server. It aims to use few resources, run fast and ship little extra software.",
       cta_download: "Download", cta_build: "Build it yourself",
-      goal1: "Low resource use", goal2: "Fast", goal3: "Little preinstalled software",
+      goal1: "Low resource use", goal2: "Fast", goal3: "Little extra software",
       f_eyebrow: "Features", f_title: "A simple Arch, ready to install",
       f_sub: "A starting point that keeps Arch's flexibility but handles installation and first-run setup for you.",
       f1_t: "Arch based, rolling release", f1_d: "Up-to-date packages from the Arch Linux repositories. Update with pacman, no reinstall needed.",
       f2_t: "KDE Plasma (Wayland)", f2_d: "A full-featured desktop. Only the needed parts are installed, not the whole KDE package set.",
       f3_t: "CachyOS kernel and repos", f3_d: "linux-cachyos by default, the Arch kernel as a fallback. Optimized (v3/v4) packages if your CPU supports them.",
-      f4_t: "Graphical installer", f4_d: "Installs with Calamares. GRUB as the bootloader, for BIOS and UEFI. UEFI testing is ongoing.",
-      f5_t: "LibreWolf browser", f5_d: "A privacy-focused, Firefox-based browser comes by default.",
+      f4_t: "Graphical installer", f4_d: "Installs with Calamares. GRUB as the bootloader, for BIOS and UEFI.",
+      f5_t: "Works as a server too", f5_d: "Pick \"Server mode\" during installation: it boots without the desktop, SSH is ready, and closing the laptop lid will not suspend it. Handy for turning an old computer into a server.",
       f6_t: "Transparent builds", f6_d: "The ISO is built by GitHub Actions. All configuration is open source in the repo; change it however you like.",
       s_eyebrow: "Technical", s_title: "What's inside",
       s_base: "Base", s_base_v: "Arch Linux (rolling release)",
       s_de: "Desktop", s_de_v: "KDE Plasma 6, Wayland session",
       s_kernel: "Kernel", s_kernel_v: "linux-cachyos (fallback: Arch linux)",
-      s_inst: "Installer", s_boot: "Boot", s_boot_v: "GRUB: BIOS and UEFI", s_boot_tag: "UEFI in testing",
+      s_inst: "Installer", s_mode: "Install type", s_mode_v: "KDE desktop or server mode", s_boot: "Boot", s_boot_v: "GRUB: BIOS and UEFI",
       s_browser: "Browser", s_repos: "Repositories", s_repos_v: "Arch + CachyOS (v3/v4 by CPU)",
       s_live: "Live session", s_live_v: "User live, no password",
       s_req: "Requirements", s_req_v: "x86_64, 2 GB RAM minimum, 15 GB disk",
@@ -432,7 +433,7 @@ docker run --rm --privileged \
       i_title: "Installation",
       i1_t: "Write it to a USB stick", i1_d: "With Ventoy, Rufus, balenaEtcher or dd. We recommend trying it in a virtual machine first.",
       i2_t: "Boot from the USB", i2_d: "The live session starts automatically. The user is live, with no password.",
-      i3_t: "Run the installer", i3_d: "Double-click \"Install Taichi Linux\" on the desktop and follow the steps.",
+      i3_t: "Run the installer", i3_d: "Double-click \"Install Taichi Linux\" on the desktop, choose the install type (KDE or Server) and follow the steps.",
       b_eyebrow: "Source", b_title: "Build it yourself",
       b_sub: "You don't need to install anything on your computer to produce the ISO in your own account.",
       b1_t: "With GitHub Actions", b1_d: "The recommended way. Nothing to install on your own computer.",
