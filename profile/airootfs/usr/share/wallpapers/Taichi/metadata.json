@@ -3,7 +3,16 @@
         "Authors": [ { "Name": "Taichi Linux" } ],
         "Id": "Taichi",
         "License": "CC0-1.0",
-        "Name": "Taichi",
-        "Name[tr]": "Taichi"
+        "Name": "Taichi Dark",
+        "Name[tr]": "Taichi Koyu"
     }
+}
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Taichi Linux" }],
+    "Id": "TaichiLight",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Taichi Light",
+    "Name[tr]": "Taichi Açık"
+  }
 }
