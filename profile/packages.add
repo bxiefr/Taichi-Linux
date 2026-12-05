@@ -19,6 +19,9 @@ sddm-kcm
 xorg-xwayland
 qt6-wayland
 
+# --- Terminal ---
+fastfetch
+
 # --- KDE uygulamaları ---
 konsole
 dolphin
