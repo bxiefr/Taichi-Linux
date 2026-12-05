@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.04v2",
-  "date": "2026-12-04",
+  "version": "2026.12.05",
+  "date": "2026-12-05",
   "size": "2.53 GiB",
-  "sha256": "0666798c48f5bc311377afefd8a4556f4a5c1988914c40aa0bbe4ec429eedefc",
-  "iso_url": "https://sourceforge.net/projects/taichi-linux/files/2026.12.04v2/taichi-2026.12.04v2-x86_64.iso/download",
+  "sha256": "2e9762429e9c901750ecd1f672adeab1e37e06782c6d4159a5439bb725fb422d",
+  "iso_url": "https://sourceforge.net/projects/taichi-linux/files/2026.12.05/taichi-2026.12.05-x86_64.iso/download",
   "mirrors": [],
   "notes": ""
 }
