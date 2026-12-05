@@ -6,6 +6,7 @@
 <title>Taichi Linux</title>
 <meta name="description" content="Taichi Linux: Arch Linux tabanlı, hafif ve hızlı olmayı hedefleyen bağımsız bir Linux dağıtımı. KDE Plasma masaüstü ya da sunucu olarak kurulur.">
 <meta name="theme-color" content="#14161a">
+<script>(function(){var t=null;try{t=localStorage.getItem("taichi-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#eceef2":"#14161a")})();</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -26,10 +27,44 @@
     --card-strong: rgba(18, 20, 25, .78);
     --accent: #a9c4e8;
     --ok: #8fd3a8;
+    --on-ink: #15171b;
+    --hdr: rgba(16, 17, 21, .62);
+    --chip-bg: rgba(255,255,255,.04);
+    --chip-hover: rgba(255,255,255,.09);
+    --btn-bg: rgba(255,255,255,.06);
+    --btn-hover: rgba(255,255,255,.12);
+    --hash-bg: rgba(0,0,0,.35);
+    --pre-bg: rgba(0,0,0,.4);
+    --h1-shadow: 0 2px 24px rgba(0,0,0,.5);
+    --wall: url("assets/bg.webp");
+    --veil: linear-gradient(180deg, rgba(14,15,18,.5) 0%, rgba(14,15,18,.74) 55%, rgba(14,15,18,.9) 100%);
     --radius: 18px;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   }
+  :root[data-theme="light"] {
+    --bg: #eceef2;
+    --ink: #16181d;
+    --ink-dim: #454c5a;
+    --ink-faint: #737a89;
+    --line: rgba(20, 24, 32, .14);
+    --card: rgba(255, 255, 255, .66);
+    --card-strong: rgba(255, 255, 255, .82);
+    --accent: #2c5a98;
+    --on-ink: #f4f5f8;
+    --hdr: rgba(255, 255, 255, .66);
+    --chip-bg: rgba(20,24,32,.04);
+    --chip-hover: rgba(20,24,32,.09);
+    --btn-bg: rgba(20,24,32,.05);
+    --btn-hover: rgba(20,24,32,.10);
+    --hash-bg: rgba(255,255,255,.7);
+    --pre-bg: #1b1d23;
+    --h1-shadow: none;
+    --wall: url("assets/bg-light.svg");
+    --veil: linear-gradient(180deg, rgba(244,245,248,.45) 0%, rgba(244,245,248,.72) 55%, rgba(244,245,248,.9) 100%);
+  }
+  :root[data-theme="light"] .brand img { filter: drop-shadow(0 0 .6px #16181d) drop-shadow(0 0 .6px #16181d); }
+  :root[data-theme="light"] .status i { background: #b98a1a; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -47,7 +82,7 @@
     position: fixed;
     inset: -24px;
     z-index: -2;
-    background: var(--bg) url("assets/bg.webp") center / cover no-repeat;
+    background: var(--bg) var(--wall) center / cover no-repeat;
     filter: blur(6px);
   }
   body::after {
@@ -55,7 +90,7 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgba(14,15,18,.5) 0%, rgba(14,15,18,.74) 55%, rgba(14,15,18,.9) 100%);
+    background: var(--veil);
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -67,7 +102,7 @@
   /* Üst çubuk */
   header.top {
     position: fixed; inset: 0 0 auto 0; z-index: 20;
-    background: rgba(16, 17, 21, .62);
+    background: var(--hdr);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
@@ -82,11 +117,11 @@
   .chip {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 7px 13px; border-radius: 999px;
-    border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    border: 1px solid var(--line); background: var(--chip-bg);
     color: var(--ink); font: inherit; font-size: .86rem; font-weight: 600;
     cursor: pointer;
   }
-  .chip:hover { background: rgba(255,255,255,.09); text-decoration: none; }
+  .chip:hover { background: var(--chip-hover); text-decoration: none; }
   .chip svg { width: 16px; height: 16px; fill: currentColor; }
 
   /* Kahraman */
@@ -97,17 +132,17 @@
     border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink-dim);
   }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: #e7c36a; display: block; }
-  h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.04; letter-spacing: -.03em; margin: 22px 0 18px; font-weight: 800; text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+  h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.04; letter-spacing: -.03em; margin: 22px 0 18px; font-weight: 800; text-shadow: var(--h1-shadow); }
   .lead { max-width: 640px; margin: 0 auto; color: var(--ink-dim); font-size: clamp(1.02rem, 2.2vw, 1.18rem); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 13px 24px; border-radius: 14px; font: inherit; font-weight: 700; font-size: .98rem;
-    border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,.06); cursor: pointer;
+    border: 1px solid var(--line); color: var(--ink); background: var(--btn-bg); cursor: pointer;
   }
-  .btn:hover { background: rgba(255,255,255,.12); text-decoration: none; }
-  .btn.primary { background: var(--ink); color: #15171b; border-color: transparent; }
-  .btn.primary:hover { background: #fff; }
+  .btn:hover { background: var(--btn-hover); text-decoration: none; }
+  .btn.primary { background: var(--ink); color: var(--on-ink); border-color: transparent; }
+  .btn.primary:hover { background: var(--ink); opacity: .88; }
   .btn svg { width: 18px; height: 18px; fill: currentColor; }
   .goals { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; margin-top: 40px; color: var(--ink-dim); font-weight: 600; font-size: .95rem; }
   .goals span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); margin-right: 10px; vertical-align: middle; }
@@ -145,14 +180,14 @@
   .empty { color: var(--ink-dim); margin: 0; }
   .hash {
     margin-top: 22px; padding: 14px 16px; border-radius: 12px;
-    background: rgba(0,0,0,.35); border: 1px solid var(--line);
+    background: var(--hash-bg); border: 1px solid var(--line);
     display: flex; align-items: center; gap: 14px; justify-content: space-between;
   }
   .hash code { color: var(--ink-dim); overflow-wrap: anywhere; word-break: break-all; font-size: .82rem; }
   .hash .chip { flex: none; }
   pre {
     margin: 12px 0 0; padding: 16px 18px; border-radius: 12px; overflow-x: auto;
-    background: rgba(0,0,0,.4); border: 1px solid var(--line);
+    background: var(--pre-bg); border: 1px solid var(--line);
     font-family: var(--mono); font-size: .86rem; line-height: 1.7; color: #cfd6e2;
   }
   .steps { counter-reset: s; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -160,7 +195,7 @@
   .steps li::before {
     content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%;
     display: grid; place-items: center; font-weight: 700; font-size: .9rem;
-    background: var(--ink); color: #15171b;
+    background: var(--ink); color: var(--on-ink);
   }
   .steps b { display: block; margin-bottom: 2px; }
   .steps span { color: var(--ink-dim); font-size: .94rem; }
@@ -176,7 +211,7 @@
 
   .toast {
     position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
-    background: var(--ink); color: #15171b; padding: 10px 18px; border-radius: 999px;
+    background: var(--ink); color: var(--on-ink); padding: 10px 18px; border-radius: 999px;
     font-weight: 600; font-size: .9rem; opacity: 0; pointer-events: none; transition: .25s;
   }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
@@ -209,6 +244,9 @@
       <a href="#build" data-i="nav_build">Kendin derle</a>
     </nav>
     <span class="spacer"></span>
+    <button class="chip" id="themeBtn" type="button" aria-label="Tema / Theme" title="Tema / Theme">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14V1z"/><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
     <button class="chip" id="langBtn" type="button" aria-label="Dil / Language">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm5.9 7.2h-2.4a12.6 12.6 0 00-1-4.4 6.5 6.5 0 013.4 4.4zM8 1.6c.7.8 1.4 2.4 1.7 5.6H6.3C6.6 4 7.3 2.4 8 1.6zM6.5 2.8a12.6 12.6 0 00-1 4.4H3.1a6.5 6.5 0 013.4-4.4zM3.1 8.8h2.4a12.6 12.6 0 001 4.4 6.5 6.5 0 01-3.4-4.4zM8 14.4c-.7-.8-1.4-2.4-1.7-5.6h3.4c-.3 3.2-1 4.8-1.7 5.6zm1.5-1.2a12.6 12.6 0 001-4.4h2.4a6.5 6.5 0 01-3.4 4.4z"/></svg>
       <span id="langLabel">TR</span>
@@ -537,6 +575,14 @@ docker run --rm --privileged \
     lang = lang === "tr" ? "en" : "tr";
     try { localStorage.setItem("taichi-lang", lang); } catch (e) {}
     applyLang();
+  });
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", next === "light" ? "#eceef2" : "#14161a");
+    try { localStorage.setItem("taichi-theme", next); } catch (e) {}
   });
   document.getElementById("copyHash").addEventListener("click", function () {
     var h = document.getElementById("dlHash").textContent;
