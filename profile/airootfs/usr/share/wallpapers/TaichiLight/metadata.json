@@ -1,9 +1,0 @@
-{
-    "KPlugin": {
-        "Authors": [ { "Name": "Taichi Linux" } ],
-        "Id": "Taichi",
-        "License": "CC0-1.0",
-        "Name": "Taichi Light",
-        "Name[tr]": "Taichi Açık"
-    }
-}
