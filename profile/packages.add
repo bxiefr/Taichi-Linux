@@ -63,6 +63,8 @@ gawk
 earlyoom
 ananicy-cpp
 cachyos-ananicy-rules
+cachyos-settings
+nftables
 
 # --- Kurulum için gerekli araçlar (UEFI + BIOS önyükleyici, dosya sistemleri) ---
 grub
