@@ -3,7 +3,8 @@
 MARK="$HOME/.config/taichi-first-login-done"
 [ -e "$MARK" ] && exit 0
 
-IMG=/usr/share/wallpapers/Taichi/contents/images/2560x1440.png
+PKG=/usr/share/wallpapers/Taichi
+IMG=$PKG/contents/images/2560x1440.png
 [ -f "$IMG" ] || exit 0
 
 # plasmashell'in hazır olmasını bekle (en fazla ~30 sn)
@@ -13,7 +14,7 @@ for i in $(seq 1 15); do
 done
 sleep 3
 
-if plasma-apply-wallpaperimage "$IMG" >/dev/null 2>&1; then
+if plasma-apply-wallpaperimage "$PKG" >/dev/null 2>&1 || plasma-apply-wallpaperimage "$IMG" >/dev/null 2>&1; then
   mkdir -p "$HOME/.config"
   touch "$MARK"
 fi
