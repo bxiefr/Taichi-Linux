@@ -54,6 +54,7 @@ gawk
 
 # --- Kurucu (calamares yerel depodan gelir, bkz. aur-packages/list.txt) ---
 calamares
+ckbcomp
 os-prober
 squashfs-tools
 rsync
