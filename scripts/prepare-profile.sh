@@ -132,6 +132,10 @@ ln -sf /usr/lib/systemd/system/sddm.service \
        "$SD/display-manager.service"
 ln -sf /etc/systemd/system/taichi-live-setup.service \
        "$SD/multi-user.target.wants/taichi-live-setup.service"
+ln -sf /usr/lib/systemd/system/earlyoom.service \
+       "$SD/multi-user.target.wants/earlyoom.service"
+ln -sf /usr/lib/systemd/system/ananicy-cpp.service \
+       "$SD/multi-user.target.wants/ananicy-cpp.service"
 
 # ---------------------------------------------------------------- özet
 echo "---- profiledef.sh ----"
