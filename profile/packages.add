@@ -19,9 +19,6 @@ sddm-kcm
 xorg-xwayland
 qt6-wayland
 
-# --- Terminal ---
-fastfetch
-
 # --- KDE uygulamaları ---
 konsole
 dolphin
@@ -48,27 +45,24 @@ noto-fonts-emoji
 ttf-dejavu
 ttf-liberation
 
-# --- Kurucu (yerel depodan gelir, bkz. aur-packages/list.txt) ---
+# --- Temel araçlar ---
+sudo
+nano
+fastfetch
+# gawk: taichi-setup-repos betiği awk kullanır
+gawk
+
+# --- Kurucu (calamares yerel depodan gelir, bkz. aur-packages/list.txt) ---
 calamares
 os-prober
+squashfs-tools
+rsync
 
-# --- CachyOS (anahtarlık, yansı listeleri, çekirdek) ---
-# Canlı ISO Arch çekirdeğiyle açılır. linux-cachyos imaja girer, kurulumda varsayılan olur.
-cachyos-keyring
-cachyos-mirrorlist
-cachyos-v3-mirrorlist
-cachyos-v4-mirrorlist
-linux-cachyos
-gawk
-earlyoom
-ananicy-cpp
-cachyos-ananicy-rules
-cachyos-settings
-nftables
-
-# --- Kurulum için gerekli araçlar (UEFI + BIOS önyükleyici, dosya sistemleri) ---
+# --- Önyükleyici (UEFI + BIOS) ---
 grub
 efibootmgr
+
+# --- Dosya sistemleri ve disk araçları ---
 dosfstools
 mtools
 e2fsprogs
@@ -77,14 +71,27 @@ xfsprogs
 ntfs-3g
 exfatprogs
 parted
-squashfs-tools
-rsync
-sudo
-nano
+
+# --- İşlemci mikro kodu ---
 intel-ucode
 amd-ucode
 
-# --- Taichi Server ---
+# --- CachyOS (anahtarlık, yansı listeleri, çekirdek, sistem ayarları) ---
+# Canlı ISO Arch çekirdeğiyle açılır. linux-cachyos imaja girer, kurulumda varsayılan olur.
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+cachyos-v4-mirrorlist
+linux-cachyos
+cachyos-settings
+
+# --- Performans ve bellek yönetimi ---
+earlyoom
+ananicy-cpp
+cachyos-ananicy-rules
+
+# --- Taichi Server (sunucu modu) ---
 openssh
 tlp
+nftables
 zram-generator
